@@ -24,13 +24,13 @@ invoked as follows to produce a Jar file:
 ### On Linux
 
 ```
-./gradlew jar
+./gradlew execJar
 ```
 
 To run, execute:
 
 ```
-java -jar ./build/libs/package-dependency-{version}.jar
+java -jar ./build/libs/package-dependency-{version}-exec.jar
 ```
 
 ### On Windows
@@ -42,7 +42,7 @@ gradlew.bat execJar
 To run, execute:
 
 ```
-java -jar build\libs\package-dependency-{version}.jar
+java -jar build\libs\package-dependency-{version}-exec.jar
 ```
 
 

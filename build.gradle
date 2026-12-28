@@ -65,6 +65,28 @@ dependencies {
 }
 
 jar {
+	// Thin jar, as published to Maven: no runtime dependencies bundled.
+	manifest {
+		attributes(
+				'Implementation-Title': project.name,
+				'Implementation-Version': project.version,
+				'Main-Class': application.mainClass,
+		)
+	}
+}
+
+// Restored (issue #2): the README documented `gradlew execJar` on Windows,
+// but the task was removed when the executable-jar build was dropped.
+// This is the only self-contained jar: it bundles the runtime classpath
+// (including net.shrimpworks.unreal.packages.*) so `java -jar` works
+// standalone, without the thin `jar` published to Maven (issue #1).
+tasks.register('execJar', Jar) {
+	archiveClassifier = 'exec'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from sourceSets.main.output
+	from {
+		configurations.runtimeClasspath.findAll { it.name.endsWith('jar') }.collect { zipTree(it) }
+	}
 	manifest {
 		attributes(
 				'Implementation-Title': project.name,
