@@ -24,28 +24,25 @@ invoked as follows to produce a Jar file:
 ### On Linux
 
 ```
-./gradlew jar
+./gradlew execJar
 ```
 
 To run, execute:
 
 ```
-java -jar ./build/libs/package-dependency-{version}.jar
+java -jar ./build/libs/package-dependency-{version}-exec.jar
 ```
 
 ### On Windows
 
 ```
-gradlew.bat jar
+gradlew.bat execJar
 ```
-
-(`gradlew.bat execJar` also works and produces the same self-contained jar
-with an `-exec` suffix.)
 
 To run, execute:
 
 ```
-java -jar build\libs\package-dependency-{version}.jar
+java -jar build\libs\package-dependency-{version}-exec.jar
 ```
 
 
