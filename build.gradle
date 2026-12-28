@@ -65,6 +65,33 @@ dependencies {
 }
 
 jar {
+	// Self-contained executable jar: bundle the runtime classpath so that
+	// `java -jar build/libs/package-dependency-*.jar` works standalone.
+	// Without this, the jar lacks net.shrimpworks.unreal.packages.* and the
+	// application fails with NoClassDefFoundError (issue #1).
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from {
+		configurations.runtimeClasspath.findAll { it.name.endsWith('jar') }.collect { zipTree(it) }
+	}
+	manifest {
+		attributes(
+				'Implementation-Title': project.name,
+				'Implementation-Version': project.version,
+				'Main-Class': application.mainClass,
+		)
+	}
+}
+
+// Restored (issue #2): the README documented `gradlew execJar` on Windows,
+// but the task was removed when the executable-jar build was dropped.
+// It produces the same self-contained jar as `jar`, with an `exec` classifier.
+tasks.register('execJar', Jar) {
+	archiveClassifier = 'exec'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from sourceSets.main.output
+	from {
+		configurations.runtimeClasspath.findAll { it.name.endsWith('jar') }.collect { zipTree(it) }
+	}
 	manifest {
 		attributes(
 				'Implementation-Title': project.name,
@@ -76,6 +103,8 @@ jar {
 
 test {
 	useJUnitPlatform()
+	// ExecutableJarTest inspects the jar produced by the current build.
+	dependsOn tasks.named('jar')
 }
 
 jacocoTestReport {

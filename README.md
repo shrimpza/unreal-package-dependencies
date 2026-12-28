@@ -36,8 +36,11 @@ java -jar ./build/libs/package-dependency-{version}.jar
 ### On Windows
 
 ```
-gradlew.bat execJar
+gradlew.bat jar
 ```
+
+(`gradlew.bat execJar` also works and produces the same self-contained jar
+with an `-exec` suffix.)
 
 To run, execute:
 
